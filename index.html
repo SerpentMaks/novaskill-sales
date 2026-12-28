@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NovaSkill — свой отдел продаж</title>
+<meta name="description" content="Сколько менеджеров нужно NovaSkill и как перейти к своему отделу продаж. Интерактивный отчёт за лето 2026 года.">
+<link rel="icon" href="nova.svg">
+<link rel="preload" href="Manrope_700Bold.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script src="model.js" defer></script><script src="app.js" defer></script>
+</head>
+<body>
+<header><div class="wrap bar">
+<a class="brand" href="#overview"><img src="nova.svg" width="32" height="32" alt="">NovaSkill</a>
+<nav aria-label="Разделы отчёта"><a href="#flow">Динамика</a><a href="#staff">Расчёт штата</a><a href="#funnel">Воронка</a><a href="#team">Подрядчик</a></nav>
+<span class="date"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v5m10-5v5M3 11h18"/></svg>Июнь — август 2026</span>
+</div></header>
+<main id="overview" class="wrap">
+<div class="intro"><h1>Свой отдел продаж</h1><p>Оценка перехода с аутсорсинга</p></div>
+<section class="hero" aria-labelledby="hero">
+<svg id="wave" viewBox="0 0 780 300" preserveAspectRatio="none" aria-hidden="true"></svg>
+<div class="pitch">
+<h2 id="hero">Начать с вечерней смены</h2>
+<p>Проверить свою команду в часы пик. Подрядчика сохранить на время перехода и на дни запусков.</p>
+<button id="advice" aria-haspopup="dialog">Показать рекомендацию</button>
+</div>
+<div class="peak"><strong>64<span>%</span></strong><div>контактов приходят<br>с 18:30 до 22:30</div></div>
+</section>
+<div class="grid">
+<section class="paper" id="flow">
+<div class="head"><h2>Поток заявок</h2><div class="tabs" role="group" aria-label="Месяц"><button aria-pressed="false">Июнь</button><button aria-pressed="false">Июль</button><button aria-pressed="true">Август</button></div></div>
+<div class="metrics" aria-live="polite">
+<div><span class="key warm">Тёплые контакты</span><strong id="warm">176</strong> <small>в день</small></div>
+<div><span class="key hot">Горячие заявки</span><strong id="hot">18</strong> <small>в день</small></div>
+</div>
+<div id="graph" role="img" aria-label="За день в июне 92 тёплых контакта и 9 горячих заявок, в июле 127 и 14, в августе 176 и 18"></div>
+<p class="caption" id="ratio"></p>
+</section>
+<section class="paper" id="staff">
+<div class="head"><h2>Расчёт штата</h2><span id="status" role="status">Баланс</span></div>
+<div class="counter"><span>Менеджеров в смене</span><div><button id="minus" aria-label="Убрать менеджера">−</button><output for="shift" id="num">7</output><button id="plus" aria-label="Добавить менеджера">+</button></div></div>
+<input id="shift" aria-label="Менеджеров в смене" type="range" min="4" max="14" value="7" step="1">
+<div class="bounds"><span>4</span><span>14</span></div>
+<div class="calc" aria-live="polite"><div>На человека за смену <b id="load"></b></div><div><span id="marginLabel"></span> <b id="margin"></b></div><div>Штат при 5/2 <b id="base"></b></div><div>С резервом 20% <b id="buffer"></b></div></div>
+<details><summary>Как посчитан штат</summary><p>Требуется 48 полезных часов в день. Один менеджер даёт 7 часов. Для ежедневного покрытия нужно округлить 48 / 7 вверх до 7 человек, или 49 выходов в неделю.</p><p id="method"></p><p>Резерв 20% добавлен поверх штата 5/2 как сценарий на случай отсутствий. Он не гарантирует покрытие пика. Помесячной разбивки трудозатрат нет, поэтому месяц не меняет потребность в часах.</p></details>
+</section>
+<section class="paper" id="funnel">
+<div class="head"><h2>Воронка продаж</h2><div class="tabs" role="group" aria-label="Тип обращений"><button aria-pressed="true">Тёплые</button><button aria-pressed="false">Горячие</button></div></div>
+<p class="caption" id="population"></p>
+<div id="stages" aria-live="polite"></div>
+<p class="caption">Доля полных оплат у горячих заявок выше на <b>36 п. п.</b> Группы сравниваются отдельно.</p>
+</section>
+<section id="speed" class="paper">
+<h2>Скорость ответа</h2>
+<strong class="big">8 ч 40 мин</strong>
+<p class="caption">Медиана времени до первого касания</p>
+<div class="speedrow"><span>За 15 минут</span><b>6%</b></div><div class="track"><i style="width:6%"></i></div>
+<div class="speedrow"><span>За 3 рабочих часа</span><b>34%</b></div><div class="track"><i style="width:34%"></i></div>
+<p class="explain">На <b>65%</b> входящих сообщений сначала отвечает автоматика. Менеджер подключается позже или не подключается вовсе.</p>
+</section>
+</div>
+<section class="paper" id="team"><div class="head"><h2>Команда подрядчика</h2><span class="caption">12 в штате, в среднем 9,2 в смене</span></div>
+<div class="teamstats">
+<div><b>96</b>попыток звонка</div><div><b>118</b>сообщений</div><div><b>128 мин</b>на линии с учётом гудков</div><div><b>6,2 ч</b>учтённой активности</div>
+</div>
+<p class="caption">На одного менеджера в день. Время на линии входит в рабочую активность, отдельно его не прибавляем.</p>
+<div class="launch"><h3>Дни запуска</h3><p>Пик обычно длится два дня. В среднем за день запуска поступает <b>420 контактов</b>, максимум — <b>690</b>. Рекорд горячих заявок — <b>86 за день</b>. По этим данным нельзя считать оба максимума одновременными.</p></div>
+</section>
+<footer>NovaSkill <span>Учебные данные за лето 2026 года. Источники по условию — CRM, телефония и платформа курса.</span></footer>
+</main>
+<dialog id="rec" aria-labelledby="titleRec">
+<div class="dialogBody">
+<button class="close" aria-label="Закрыть" autofocus>×</button>
+<h2 id="titleRec">Переходить поэтапно</h2>
+<p>Быстрее всего проверить эффект своей команды вечером. В окно 18:30–22:30 попадает 64% потока, а ответ за 15 минут получают лишь 6% обратившихся за весь день.</p>
+<h3>Начать с пилота</h3><p>Разделить сопоставимые вечерние обращения между своей командой и подрядчиком. Оставить ему подстраховку на пиковые два дня запуска.</p>
+<h3>Планировать весь день отдельно</h3><p>Минимум на весь день — 7 человек в смене, 10 в штате при 5/2 или 12 с надбавкой 20%. Для точного вечернего графика нужны почасовые трудозатраты.</p>
+<p id="choice"></p>
+<h3>Когда расширять команду</h3><p>После 14 дней наблюдения за каждой группой сравнить скорость ответа, полную оплату и затраты на одну оплату. Расширять пилот, если отвечаем быстрее, конверсия не падает и затраты не растут. Без ставок и цены подрядчика экономию подтвердить нельзя.</p>
+</div></dialog>
+</body></html>
